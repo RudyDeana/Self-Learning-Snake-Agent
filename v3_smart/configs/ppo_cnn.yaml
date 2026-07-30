@@ -1,0 +1,36 @@
+# PPO + CNN (Strada 2: image obs + body-density penalty — wow factor)
+model:
+  algo: ppo
+  arch: cnn
+  obs_type: image
+  features_dim: 256
+  seed: 0
+
+training:
+  total_timesteps: 1000000
+  n_envs: 16
+  learning_rate: 2.5e-4
+  n_steps: 2048
+  batch_size: 128
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.05
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+
+env:
+  grid_min: 6
+  grid_max: 14
+  curriculum_bump_threshold: 0.70
+  curriculum_window: 50
+  max_steps_without_eating_multiplier: 2
+
+rewards:
+  body_density_alpha: 0.05
+
+logging:
+  log_dir: logs/ppo_cnn
+  model_dir: models/ppo_cnn
+  save_every_timesteps: 100000

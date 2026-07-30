@@ -1,0 +1,35 @@
+# Default YAML config for PPO + MLP (Strada 1: fast, low-score ceiling)
+model:
+  algo: ppo
+  arch: mlp
+  obs_type: feature
+  features_dim: 128
+  seed: 0
+
+training:
+  total_timesteps: 300000
+  n_envs: 8
+  learning_rate: 2.5e-4
+  n_steps: 2048
+  batch_size: 64
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.05
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+
+env:
+  grid_min: 6
+  grid_max: 14
+  curriculum_bump_threshold: 0.70
+  curriculum_window: 50
+
+rewards:
+  body_density_alpha: 0.0  # off for MLP baseline
+
+logging:
+  log_dir: logs/ppo_mlp
+  model_dir: models/ppo_mlp
+  save_every_timesteps: 50000
